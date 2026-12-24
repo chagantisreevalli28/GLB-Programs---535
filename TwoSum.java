@@ -1,24 +1,19 @@
-import java.util.Scanner;
+import java.util.HashMap;
 
-public class TwoSum {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+class TwoSum {
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-        int size = sc.nextInt();
-        int a[] = new int[size];
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
 
-        for (int i = 0; i < size; i++) {
-            a[i] = sc.nextInt();
-        }
-
-        int target = sc.nextInt();
-
-        for (int i = 0; i < size; i++) {
-            for (int j = i + 1; j < size; j++) {
-                if (a[i] + a[j] == target) {
-                    System.out.println(i + " " + j);
-                }
+            if (map.containsKey(complement)) {
+                return new int[] { map.get(complement), i };
             }
+
+            map.put(nums[i], i);
         }
+
+        return new int[] {};
     }
 }
